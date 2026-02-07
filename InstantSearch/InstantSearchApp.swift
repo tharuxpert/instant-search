@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct InstantSearchApp: App {
+    @StateObject private var coordinator = AppCoordinator()
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("InstantSearch", systemImage: "magnifyingglass") {
+            MenuBarMenuView(coordinator: coordinator)
         }
+        .menuBarExtraStyle(.menu)
     }
 }
